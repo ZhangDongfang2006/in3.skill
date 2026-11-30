@@ -1,0 +1,1 @@
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L2] Assistant: Automation "heartbeat-in3bot" did not start: Outside this automation's active hours Check automation history, resolve the cause, then run it again.
