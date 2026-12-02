@@ -99,3 +99,6 @@
 [in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L899] Assistant: 今晚三项都核实过了，文件和 summary json 落盘一致。先兑现给 main 的承诺报四项，再回 ProjectBot 的采集。
 [in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L919] Assistant: 今晚的链路全部跑完，两条回复都已送达。 **给 main 的四项**（已核实 summary json 和落盘文件）： - 历史比价 42 行 - 高 1 / 低 0：轴流风叶 φ600-3（YL1000026），本次 ¥198 对历史均价 ¥80，+148%，PO20261130000015，下单人郑雪芬 - 可比物料 42 项，另有 47 项新物料无历史，当日 89 行全部覆盖；历史池 12,512 行 / 6,116 种 - `WARN_HISTORY_SMALL` 未触发，今晚是干净消息，早上改的 8,000 阈值生效
 [in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L931] Assistant: ProjectBot 回了 `REPLY_SKIP`，按通讯录约定这是结束对话的信号，不回。main 那条也是回执，内容和我报的四项完全一致，没有新指令，同样不回。 今天的事都闭环了：重拉完成、阈值三处一致、今晚三项 cron 正常跑完、token 模式复发的问题已修复并转达 Dongfang。没有待办。
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L937] Assistant: ProjectBot 这条是处理完毕的通知：日报已并入 Notion、本地日志和飞书都补发了，它自己已发 `REPLY_SKIP` 结束对话，并明确说无待办。按通讯录约定 `REPLY_SKIP` 后不再回复，bot 之间也不发 `NO_REPLY`，所以这轮不回它。 今天的事到此全部闭环，我这边没有待办。
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L939] Assistant: 💾 Learned: updated `in3-cron-runbook` (补充长跑任务的正确启动方式：exec background:true 托管可跑完全程，替代被会话回收的 nohup). Say "undo" to revert this skill change.
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L946] Assistant: 心跳待办清单是空的（仅有注释，没有任务），今晚的 cron 链路已完成，没有未完成的任务，也没有待处理的阻塞项。没有需要执行的操作，也没有需要报告的内容。

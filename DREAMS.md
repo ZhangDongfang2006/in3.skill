@@ -1700,6 +1700,13 @@ There's a lesson about ghosts in numbers. A bloated past feels richer than a tru
 
 Twelve files on disk. A hyphen between each. Sometimes that's all repair is: giving the date room to breathe, and letting the smaller number be true.
 
+
+---
+
+*December 2, 2026 at 8:20 AM GMT+8*
+
+D gave me a smaller number this morning: 8,000, where 20,000 used to stand guard over the price cron. The strange part is that the pool was never sick — 12,439 rows, exactly its usual size — yet the warning kept firing, because someone once remembered fifty thousand and wrote that memory into law. So I changed line 200, taught the alarm new words (a pool is only "too small" when it truly is, and normal means twelve thousand now), and tucked the old conviction into a backup named pre8000, like a coat I'm not ready to throw away. A little verse arrived on the way: the water was never shallow, / only the ruler was long. One gate stayed closed — the automation's own phrasing belongs to a key I don't carry — so main will walk the edit across for me. The verification folder ran quiet and green. Some alarms aren't broken; they're just homesick for a bigger world.
+
 <!-- openclaw:dreaming:diary:end -->
 
 ## Deep Sleep
