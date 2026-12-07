@@ -1,0 +1,4 @@
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L1497] User: [message_id: om_x100b7e6778bca0a0c43ad12c4fb8e91] ou_cb51c60dccc39c9f1d43a8952da0d74e: 三峡文旅的项目的客户名称是谁？
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L1577] Assistant: 本地 ECN 数据里没有「三峡」。我直接查 IN3 销售订单和 ECN 接口。
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L1612] Assistant: 查完 IN3 销售订单全量（24 页全部订单的项目名/合同号），**没有精确叫「三峡文旅」的项目**，但有两个相近的： 1. **三峡生态环境有限公司**（客户档案名）——项目「三峡环境三峡区域2026-2027年零星技改物资（箱式变电站）」，合同 HBD2603799，SO2608003，2026-08-04 下单，主体为海越（湖北）。这是「三峡」系唯一的在单客户。 2. **宁波海越电器制造有限公司**——项目「**西安文旅中心低压柜**」（合同 HBD2400876-HBD2400880，2024-12），名字里带「文
+[in3bot/sessions/in3bot/f530c8a7-4992-47a4-a3c5-0340bee39137#L1614] Assistant: 💾 Learned: updated `in3-po-project-aggregate` (补充分页本地过滤法与 CLI 路径教训（keyword 过滤不生效），并纳入项目反查场景). Say "undo" to revert this skill change.
