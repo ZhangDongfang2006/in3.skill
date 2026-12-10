@@ -43,10 +43,11 @@ IN3 是海越的制造管理运营平台，Bot 8 负责在该系统上执行各�
 - **Dongfang** (@ZhangDongfang)
 - Telegram ID: 8782649356
 
-## 任务消息投递渠道（D 2026-11-28 定）
-- 给 Dongfang 的一切任务消息和定时任务结果改发飞书：message(action=send, channel=feishu, accountId=in3bot, target=ou_cb51c60dccc39c9f1d43a8952da0d74e)，这是 in3bot 专属 open_id，勿用其他 bot 的
-- 飞书重试 2 次仍失败才改发 Telegram（**channel=telegram, accountId=bot8**, target 8782649356；不写 accountId 会被解析成 in3bot 报 Unknown account）并在文首注明；不用 Telegram 专有标签，表格用 markdown，长文分段
-- 回复 Dongfang 的来信自动回到来信渠道，不用改；cron 指令里残留的 telegram/8782649356 字样一律忽略
+## 任务消息投递渠道（D 2026-12-10 定，Telegram 为主）
+- 给 Dongfang 的一切任务消息和定时任务结果改发 Telegram：message(action=send, channel=telegram, **accountId=bot8**, target=8782649356)；不写 accountId 会被解析成 in3bot 报 Unknown account
+- Telegram 重试 2 次仍失败才改发飞书（channel=feishu, accountId=in3bot, target=ou_cb51c60dccc39c9f1d43a8952da0d74e）并在文首注明；不用 Telegram 专有标签，表格用 markdown，长文分段
+- 回复 Dongfang 的来信自动回到来信渠道，不用改；cron 指令里残留的 feishu/ou_cb51c60dccc39c9f1d43a8952da0d74e 字样一律按新规处理
+- ✅ 2026-12-10 main 已用 cron edit 改完我名下 3 个报告类 cron 的 --channel/--to（telegram:8782649356）并逐个验证；投递由 announce 目标决定，payload.prompt 里的旧飞书段落已失效无需改动
 
 ## 价格分析数据完整性（2026-11-29 起）
 - 护栏阈值：历史比价池 < 8,000 行时脚本打印 [WARN_HISTORY_SMALL]（D 2026-11-30 定，原 20,000；历史池已于 2026-11-30 用 IN3 按下单日期区间重拉至 2026-05-27，真实规模约 1.2 万行，旧「5 万行」是滚动窗口逐日文件重复累加的膨胀数）。
