@@ -1,4 +1,6 @@
 placeholder-check
+## 命名规范规则变更
+- 「铜鼻子→接线端子」俗称告警已移除（D 2026-12-12 定：铜鼻子与接线端子是不同品类，公司确实有铜鼻子这一类，不再告警）。线鼻子→接线端子保留。price_analyze 的 COMPONENT_KEYWORDS 中铜鼻子仍为有效品类，勿删。
 ## CLI 优先铁律（2026-11-23 Dongfang 指令）
 - **IN3 一切查询优先走 in3-cli（SDK/CLI），禁止爬网页**。网页 CDP 只在 CLI 完全不可用时兜底，且用完要报告原因。
 - 老账号 18392180970 密码 grant 被拒（haiyue 走 SSO），用「浏览器会话抓 Bearer token → login --paste-token --token-stdin」登录；token 约 8h 过期。
@@ -18,6 +20,13 @@ placeholder-check
 ## 飞书投递限制（2026-12-09 实证）
 - **飞书 message send 单条只支持 1 个媒体附件**：attachments 给 2 个直接报错 "Feishu send supports a single media attachment"。摘要与多附件（PNG+Excel）必须逐条分开发；文本+单个 media 一条内可带（media 会拆成独立 part 正常送达）。
 
+## 周六全量查重取证备忘（2026-12-12 实证）
+- **in3_cli.py run 的选项写在脚本路径之前**：`run --timeout 600 <脚本> -- <出参>`。写成 `run <脚本> --timeout 600 -- <出参>` 时 `--timeout` 被透传给脚本当 argv[1]，导出文件会落成工作区根目录下名为 `--timeout` 的文件（12-12 实证，已归位）。
+- **SDK `entity.list()` 默认 `all=True`**：`list(size=5)` 不是探活，会按每页 20 条遍历全表（10 分钟以上）。探活用 `list(all=False, size=5)`；全量拉取走 cli_pull_materials_v3_retry.py（size=1000 逐页重试，约 60~130s，exec timeoutSeconds 给 720）。
+- **周六口径**（12-05/12-12 两次同法）：不跑新命名扫描，只对本周日报告已报编码复检（build_leftover_list.py + _leftover_spec_<日期>.json）；重复以 run_fullscan.py 的 fullscan_results json 为准；confirmed/review 均空则不生成《全量查重结果》表。
+
 ## 更新日志
 - 2026-11-30：历史比价池护栏阈值 20,000 → 8,000（D 定），脚本/AGENTS.md/cron 三处一致。历史池已用 IN3 按下单日期区间重拉（05-27~11-22，2,782 单 / 12,274 行），range 文件由分析脚本 glob 自动读取；详见 memory/2026-11-30.md。
+- 2026-12-12：周六全量查重 12-12 完成（确认重复 0 / 待人工 0；本周遗留命名 8 条未修正；上周遗留命名 55 码仍 53 个有问题）；新增 run 参数顺序与 list() 探活两条教训，详见 memory/2026-12-12.md。
+- 2026-12-12：价格分析 12-12（周六）正常交付（护栏 13,992 行通过；仅 5 行软连接下单，可比 2 行 -8.3%/-9.3% 均 <10%，异常 0；明细表 PNG 因无 ≥10% 行按设计 NO_ROWS 不生成，同 12-08 先例）；本 cron（b6cce238）投递渠道为飞书，与 12-11 一致，详见 memory/2026-12-12.md。
 - 2026-12-09：价格分析 12-09 正常交付（护栏 13,606 行通过，异常 5 均关注级）；新增飞书单附件限制经验；日记覆盖事故自愈（Step 1 节按文件实证重建），详见 memory/2026-12-09.md。
